@@ -15,9 +15,10 @@ and remain subject to their own licenses.
 
 ### OpenJOC
 - **Role in Monitor 360:** Optional clean-room E-AC-3 JOC decoder loaded
-  dynamically at runtime via `LoadLibraryW` (`openjoc_capi.dll`, C ABI v1.7 in
-  `openjoc.h`) for 7.1.4 spatial audio decoding and high-fidelity binaural
-  export.
+  dynamically at runtime via `LoadLibraryW` (`openjoc_capi.dll`, compiled against
+  OpenJOC's C ABI v1.7 header `openjoc.h`) for 7.1.4 spatial audio decoding and
+  high-fidelity binaural / 5.1 export. Neither `openjoc_capi.dll` nor `openjoc.h`
+  is redistributed in this repository; both remain under Apache-2.0 upstream.
 - **Repository:** https://github.com/chyinan/OpenJOC/
 - **License:** **Apache License 2.0**
 
@@ -96,7 +97,9 @@ international broadcast and spatial audio standards:
 
 ## 3. Trademark Disclaimer
 
-*Dolby*, *Dolby Atmos*, *Dolby Digital Plus*, *Eclipsa Audio*, and *Windows Sonic*
-are trademarks of their respective owners. Monitor 360 is an independent acoustic
-inspection and monitoring utility with no affiliation, endorsement, or
-certification from Dolby Laboratories, Google LLC, or the Alliance for Open Media.
+*Dolby*, *Dolby Atmos*, *Dolby Digital Plus*, *Eclipsa Audio*, *Windows*,
+*Windows Sonic*, and *Cubase* are trademarks or registered trademarks of their
+respective owners. Monitor 360 is an independent acoustic inspection and
+monitoring utility with no affiliation, endorsement, or certification from
+Dolby Laboratories, Google LLC, the Alliance for Open Media, Microsoft
+Corporation, or Steinberg Media Technologies GmbH.
