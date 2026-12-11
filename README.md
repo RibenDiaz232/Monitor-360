@@ -22,7 +22,7 @@
 
 ## Overview
 
-**Monitor 360** is a native Windows desktop application built in **C++17** and hardware-accelerated **Direct2D / DirectWrite** (with an isolated `.NET 8` companion bridge, `CavernCli`, for Cavern integration). It is designed for critical headphone inspection, multichannel verification, real-time object visualization, and high-resolution video export without requiring a physical home theater speaker rig.
+**Monitor 360** is a native Windows desktop application developed under a VibeCode-driven architecture built in **C++17** and hardware-accelerated **Direct2D / DirectWrite** (with an isolated `.NET 8` companion bridge, `CavernCli`, for Cavern integration). It is designed for critical headphone inspection, multichannel verification, real-time object visualization, and high-resolution video export without requiring a physical home theater speaker rig.
 
 ### Key Capabilities
 - **Hot-Switchable Output Paths:**
