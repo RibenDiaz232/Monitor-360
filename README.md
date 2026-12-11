@@ -16,7 +16,7 @@
   <img src="https://img.shields.io/badge/Platform-Windows_10%2F11_x64-informational" alt="Windows 10/11"/>
 </p>
 
-> **Zero Third-Party Binaries Policy:** This repository contains **only Monitor 360's original source code and documentation**. No third-party DLLs or executables (`FFmpeg`, `Cavern.dll`, `Cavern.Format.dll`, `openjoc_capi.dll`, `yt-dlp.exe`) are hosted or redistributed here. See [External Dependencies Setup](#external-dependencies-setup) below.
+> **Zero Third-Party Binaries Policy:** This repository contains **only Monitor 360's original source code and documentation**. No third-party DLLs or executables (`FFmpeg`, `Cavern.dll`, `Cavern.Format.dll`, `openjoc_capi.dll`, `yt-dlp.exe`) are hosted or redistributed here. See [External Dependencies Setup](#external-dependencies-setup-user-installed) below.
 
 ---
 
