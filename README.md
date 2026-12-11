@@ -1,4 +1,4 @@
-# Monitor 360 (v1.0.0)
+# Monitor 360 (Spatial Audio Monitoring Workstation)
 
 <p align="center">
   <img src="assets/logo.jpg" alt="Monitor 360 Logo" width="140"/>
