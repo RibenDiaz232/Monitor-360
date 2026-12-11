@@ -44,7 +44,7 @@
   - Mouse-interactive 3D perspective Room (drag to orbit, scroll to zoom), rectangular listening-room proportions, 18-point motion trails, height color coding, and Cubase-style loudness-reactive aura.
   - Real-time rotating **360° Top Radar** and adaptive vertical/horizontal **dB Peak-Hold Meters** with independent per-bus **Mute / Solo** (`L, R, C, LFE, Ls, Rs, Lrs, Rrs, Ltf, Rtf, Ltr, Rtr`).
   - Integrated album art viewer and synchronized `.lrc` / embedded lyrics display.
-- **480p – 2160p (4K) Video Exporter:**
+- **480p – 2160p (UDH 4K) Video Exporter:**
   - Supports **16:9** and **9:16** aspect ratios (`480p`, `720p`, `1080p`, `1440p`, `2160p 4K` at `30/60 FPS`) via hardware/CPU **FFmpeg** or native **Windows Media Foundation (WMF)**.
 <p align="center">
   <img src="assets/2.png" alt="Monitor 360 Screenshot 1" height="300">
