@@ -6,8 +6,9 @@ Scope Notice:
 This MIT License applies strictly to Monitor 360's original C++17 source code,
 Win32/Direct2D user interface, ADM BWF streaming engine, IAMF Ambisonics
 decoder, ISpatialAudioClient bridge, video exporter, build scripts, resources,
-and documentation in this repository, EXCLUDING the `CavernCli/` subdirectory
-and any external third-party components or libraries.
+and documentation in this repository, EXCLUDING the `CavernCli/` subdirectory,
+third-party headers such as `openjoc.h` (Apache-2.0, obtained separately from
+chyinan/OpenJOC), and any external third-party components or libraries.
 
 The `CavernCli/` companion utility runs as a separate, process-isolated
 executable over standard I/O pipes and is governed independently by the
