@@ -46,6 +46,10 @@
   - Integrated album art viewer and synchronized `.lrc` / embedded lyrics display.
 - **480p – 2160p (4K) Video Exporter:**
   - Supports **16:9** and **9:16** aspect ratios (`480p`, `720p`, `1080p`, `1440p`, `2160p 4K` at `30/60 FPS`) via hardware/CPU **FFmpeg** or native **Windows Media Foundation (WMF)**.
+<p align="center">
+  <img src="assets/2.png" alt="Monitor 360 Video Export 16:9" height="400">
+  <img src="assets/3.png" alt="Monitor 360 Video Export 9:16" height="400">
+</p>
   - Direct **OpenJOC 7.1.4 → Binaural / 5.1 / Original** clean audio pipeline, with hybrid mode combining **Cavern 3D object telemetry** and **OpenJOC audio output**.
 - **Bilingual Live UI (ES / EN)** with Windows Common Controls v6, full DPI/font support (Latin, Korean, Japanese), portable `Monitor360.ini` settings, and `.m360c`/`.m360o` cache manager.
 
