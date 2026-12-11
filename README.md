@@ -16,7 +16,7 @@
   <img src="https://img.shields.io/badge/Platform-Windows_10%2F11_x64-informational" alt="Windows 10/11"/>
 </p>
 
-> **Zero Third-Party Binaries Policy:** This repository contains **only Monitor 360's original source code and documentation**. No third-party DLLs or executables (`FFmpeg`, `Cavern.dll`, `Cavern.Format.dll`, `openjoc_capi.dll`, `yt-dlp.exe`) are hosted or redistributed here. See [External Dependencies Setup](#external-dependencies-setup-user-installed) below.
+> **Zero Third-Party Binaries & Headers Policy:** This repository contains **only Monitor 360's original source code and documentation**. No third-party binaries or headers (`FFmpeg`, `Cavern.dll`, `Cavern.Format.dll`, `openjoc_capi.dll`, `openjoc.h`, `yt-dlp.exe`) are hosted or redistributed here. See [External Dependencies Setup](#external-dependencies-setup-user-installed) below.
 
 ---
 
@@ -30,7 +30,7 @@
 
 ### Key Capabilities
 - **Hot-Switchable Output Paths:**
-  - Windows native spatial engine via `ISpatialAudioClient` (Dolby Access / Windows Sonic: up to 11 dynamic objects + static LFE or static 7.1.4 bed).
+  - Windows native spatial engine via `ISpatialAudioClient` (Dolby Access / Windows Sonic: 11 dynamic objects + static LFE in 7.1.4 bus mode, or **15+ simultaneous native 3D dynamic objects + LFE** in ADM BWF and Cavern 3D object modes up to the active device limit, with automatic static 7.1.4 bed fallback).
   - Direct **WASAPI 7.1** multichannel output (8 discrete channels).
   - Internal **360° Binaural** engine (Woodworth fractional cubic-delay ITD, head shadow, Blauert front/back/height biquad filters, Schroeder early reflections/reverb, smoothed `-180°` to `+180°` head yaw, Trapezoid ITU vs. Square room geometry).
   - **Raw Pass-Through** mode for direct channel verification.
@@ -44,7 +44,7 @@
   - Mouse-interactive 3D perspective Room (drag to orbit, scroll to zoom), rectangular listening-room proportions, 18-point motion trails, height color coding, and Cubase-style loudness-reactive aura.
   - Real-time rotating **360° Top Radar** and adaptive vertical/horizontal **dB Peak-Hold Meters** with independent per-bus **Mute / Solo** (`L, R, C, LFE, Ls, Rs, Lrs, Rrs, Ltf, Rtf, Ltr, Rtr`).
   - Integrated album art viewer and synchronized `.lrc` / embedded lyrics display.
-- **480p – 2160p (UDH 4K) Video Exporter:**
+- **480p – 2160p (UHD 4K) Video Exporter:**
   - Supports **16:9** and **9:16** aspect ratios (`480p`, `720p`, `1080p`, `1440p`, `2160p 4K` at `30/60 FPS`) via hardware/CPU **FFmpeg** or native **Windows Media Foundation (WMF)**.
 <p align="center">
   <img src="assets/2.png" alt="Monitor 360 Screenshot 1" height="300">
@@ -62,8 +62,9 @@ Monitor 360 enforces strict licensing separation across directories and process 
 
 | Component / Path | License | Notes |
 |---|---|---|
-| C++17 core (`main.cpp`, `*.h`, `Monitor360.rc`, `Monitor360.ico`, `docs/`) | **MIT License** ([`LICENSE`](LICENSE)) | Original Monitor 360 source code by RibénDíaz232. |
+| C++17 core (`main.cpp`, original `*.h` headers excluding `openjoc.h`, `Monitor360.rc`, `Monitor360.ico`, `docs/`) | **MIT License** ([`LICENSE`](LICENSE)) | Original Monitor 360 source code by RibénDíaz232. |
 | Companion CLI (`CavernCli/Program.cs`, `CavernCli.csproj`) | **Cavern Non-Commercial** ([`CavernCli/LICENSE.md`](CavernCli/LICENSE.md)) | Process-isolated stdout bridge (`--pipe`, `--pipe-objects`) to Bence Sgánetz's VoidXH/Cavern. **Strictly non-commercial, no ads.** |
+| OpenJOC C ABI header (`openjoc.h`, required only when compiling from source) | **Apache License 2.0** | **NOT included in this repo.** Obtain directly from [chyinan/OpenJOC](https://github.com/chyinan/OpenJOC/) under Apache-2.0. |
 | Third-party binaries (`av*.dll`, `openjoc_capi.dll`, `Cavern*.dll`, `yt-dlp.exe`, `ffmpeg.exe`) | Upstream Licenses | **NOT included.** See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). |
 
 ---
@@ -113,7 +114,9 @@ Unlike CLI/system runtimes, these two optional E-AC-3 JOC decoders are downloade
 
 ## Building from Source (MSYS2 UCRT64 / GCC)
 
-Make sure MSYS2 `UCRT64` is installed with `mingw-w64-ucrt-x86_64-gcc` and `mingw-w64-ucrt-x86_64-ffmpeg` (and `.NET 8 SDK` if building `CavernCli`):
+Make sure MSYS2 `UCRT64` is installed with `mingw-w64-ucrt-x86_64-gcc` and `mingw-w64-ucrt-x86_64-ffmpeg` (and `.NET 8 SDK` if building `CavernCli`).
+
+> **Note for compiling from source:** Download the upstream C ABI header `openjoc.h` (Apache-2.0) from [chyinan/OpenJOC](https://github.com/chyinan/OpenJOC/) and place it in the repository root before invoking `g++`.
 
 ```bash
 # Inside MSYS2 UCRT64 terminal:
@@ -134,4 +137,4 @@ Or run `build.bat` from Windows CMD (adjust `MSYS2_BIN` if needed).
 
 Full license texts, upstream links, **University of York SADIE II HRTF** attribution, and implemented public standards (**ITU-R BS.2076**, **ITU-R BS.2051**, **EBU Tech 3364**, **ETSI TS 103 420**, **AOMedia IAMF**) are documented in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
-**Disclaimer:** Monitor 360 is an independent monitoring and acoustic inspection tool. It is **not** affiliated with, endorsed by, or certified by Dolby Laboratories, Google LLC, or the Alliance for Open Media.
+**Disclaimer:** Monitor 360 is an independent monitoring and acoustic inspection tool. It is **not** affiliated with, endorsed by, or certified by Dolby Laboratories, Google LLC, the Alliance for Open Media, Microsoft Corporation, or Steinberg Media Technologies GmbH.
