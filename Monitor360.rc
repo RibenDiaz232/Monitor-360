@@ -1,0 +1,38 @@
+#pragma code_page(65001)
+#include <windows.h>
+#include "resource.h"
+
+// Manifiesto Common Controls v6 + PerMonitorV2 DPI + UTF-8
+1 24 "Monitor360.manifest"
+
+// Icono oficial de la aplicacion (multi-resolucion desde Logo.jpeg)
+IDI_APP_ICON ICON "Monitor360.ico"
+
+// Metadatos de version en Propiedades de Windows
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION     1,0,0,0
+PRODUCTVERSION  1,0,0,0
+FILEFLAGSMASK   VS_FFI_FILEFLAGSMASK
+FILEFLAGS       0x0L
+FILEOS          VOS_NT_WINDOWS32
+FILETYPE        VFT_APP
+FILESUBTYPE     VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName",      "RibénDíaz232 - Monitor 360"
+            VALUE "FileDescription",  "Monitor 360 - Spatial Audio Monitoring Workstation"
+            VALUE "FileVersion",      "1.0.0"
+            VALUE "InternalName",     "Monitor360"
+            VALUE "OriginalFilename", "Monitor360.exe"
+            VALUE "ProductName",      "Monitor 360"
+            VALUE "ProductVersion",   "1.0.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END

@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <Optimize>true</Optimize>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="Cavern">
+      <HintPath>C:\Program Files\VoidX\Cavernize\Cavern.dll</HintPath>
+    </Reference>
+    <Reference Include="Cavern.Format">
+      <HintPath>C:\Program Files\VoidX\Cavernize\Cavern.Format.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

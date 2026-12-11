@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monitor 360 v1.0.0 — Spatial Audio Monitoring Workstation</title>
+  <style>
+    :root {
+      --bg: #0c1017;
+      --surface: #141b26;
+      --surface2: #1a2332;
+      --border: #28354a;
+      --text: #e7eef8;
+      --muted: #98a8be;
+      --accent: #00d2a0;
+      --accent2: #38bdf8;
+      --warn: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top center, #142234 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: var(--accent2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 48px 24px 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .brand img {
+      width: 88px;
+      height: 88px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 30px rgba(0, 210, 160, 0.16);
+    }
+    .brand h1 { font-size: 2rem; letter-spacing: -0.02em; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--accent);
+    }
+    .badge.mit { color: var(--accent2); }
+    .badge.nc { color: var(--warn); }
+    .lang-toggle {
+      display: flex;
+      gap: 8px;
+    }
+    .lang-btn {
+      background: var(--surface2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: #06211a;
+      border-color: var(--accent);
+    }
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 32px 24px 64px;
+      display: grid;
+      gap: 28px;
+    }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 28px;
+    }
+    h2 {
+      font-size: 1.3rem;
+      margin-bottom: 14px;
+      color: var(--accent);
+    }
+    h3 {
+      font-size: 1.02rem;
+      margin: 14px 0 6px;
+      color: #ffffff;
+    }
+    p, li { color: var(--muted); }
+    ul { padding-left: 20px; display: grid; gap: 8px; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    code {
+      background: #0b111b;
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #c7f9e9;
+      font-family: Consolas, monospace;
+      font-size: 0.9em;
+    }
+    .notice-box {
+      border-left: 4px solid var(--warn);
+      background: rgba(245, 158, 11, 0.08);
+      padding: 14px 18px;
+      border-radius: 8px;
+      color: var(--text);
+    }
+    footer {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 24px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+    [data-lang="en"] { display: none; }
+    body.en [data-lang="es"] { display: none; }
+    body.en [data-lang="en"] { display: initial; }
+    body.en div[data-lang="en"], body.en section[data-lang="en"], body.en ul[data-lang="en"], body.en p[data-lang="en"] { display: block; }
+    body.en .grid-2[data-lang="en"] { display: grid; }
+    div[data-lang="es"], section[data-lang="es"], ul[data-lang="es"], p[data-lang="es"] { display: block; }
+    .grid-2[data-lang="es"] { display: grid; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="logo.jpg" alt="Monitor 360 v1.0.0 Logo" />
+      <div>
+        <h1>Monitor 360 <span style="color:var(--accent)">v1.0.0</span></h1>
+        <p data-lang="es">Estación nativa de monitoreo y auditoría de audio espacial 5.1 / 7.1 / 7.1.4 (C++17 · Direct2D · Windows)</p>
+        <p data-lang="en">Native 5.1 / 7.1 / 7.1.4 Spatial Audio Monitoring &amp; Inspection Workstation (C++17 · Direct2D · Windows)</p>
+        <div class="badges">
+          <span class="badge">v1.0.0 Release</span>
+          <span class="badge mit">Core: MIT License</span>
+          <span class="badge nc">CavernCli: Non-Commercial</span>
+          <span class="badge">RibénDíaz232</span>
+        </div>
+      </div>
+    </div>
+    <div class="lang-toggle">
+      <button class="lang-btn active" id="btnEs" onclick="setLang('es')">Español</button>
+      <button class="lang-btn" id="btnEn" onclick="setLang('en')">English</button>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2 data-lang="es">Arquitectura Limpia y Política Sin Binarios de Terceros</h2>
+      <h2 data-lang="en">Clean Architecture &amp; Zero Third-Party Binaries Policy</h2>
+      <div class="notice-box" data-lang="es">
+        <strong>Transparencia de licencias:</strong> Monitor 360 v1.0.0 separa estrictamente su código propio C++17 (<strong>Licencia MIT</strong>) del puente aislado <code>CavernCli</code> en .NET 8 (<strong>Licencia No Comercial de Cavern</strong>) y <strong>no redistribuye DLLs ni ejecutables de terceros</strong>. El usuario final instala directamente FFmpeg (variante LGPL), OpenJOC, Cavern 2.1 y yt-dlp desde sus repositorios oficiales.
+      </div>
+      <div class="notice-box" data-lang="en">
+        <strong>License Transparency:</strong> Monitor 360 v1.0.0 strictly separates its original C++17 core (<strong>MIT License</strong>) from the process-isolated .NET 8 bridge <code>CavernCli</code> (<strong>Cavern Non-Commercial License</strong>) and <strong>does not redistribute any third-party DLLs or executables</strong>. End users download FFmpeg (LGPL build), OpenJOC, Cavern 2.1, and yt-dlp directly from upstream sources.
+      </div>
+    </section>
+
+    <section>
+      <h2 data-lang="es">Capacidades Principales</h2>
+      <h2 data-lang="en">Key Capabilities</h2>
+      <div class="grid-2" data-lang="es">
+        <div class="card">
+          <h3>Motores y Salidas en Caliente</h3>
+          <ul>
+            <li><strong>Spatial Audio Nativo:</strong> <code>ISpatialAudioClient</code> (Dolby Access / Windows Sonic) con hasta 11 objetos + LFE o cama 7.1.4.</li>
+            <li><strong>WASAPI 7.1 y Modo Crudo:</strong> Salida discreta multicanal y verificación directa canal por canal.</li>
+            <li><strong>Binaural 360° Interno:</strong> ITD fraccional Woodworth, Blauert, Schroeder Reverb y giro suave -180° a +180°.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Formatos Soportados y Exportación</h3>
+          <ul>
+            <li><strong>PCM / Lossless hasta 7.1.4:</strong> WAV, FLAC y archivos de 12 canales discretos.</li>
+            <li><strong>Dolby Atmos ADM BWF:</strong> Streaming directo RIFF/RF64 con cero caché e info de pistas <code>Ltm/Rtm</code>.</li>
+            <li><strong>E-AC-3 JOC &amp; Eclipsa IAMF:</strong> Cavern 2.1 3D, OpenJOC 7.1.4 y Ambisonics 1OA–3OA.</li>
+            <li><strong>Exportación MP4 (480p–2160p):</strong> 16:9 / 9:16 con FFmpeg o WMF, audio OpenJOC limpio y sala 3D interactiva.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="grid-2" data-lang="en">
+        <div class="card">
+          <h3>Hot-Switchable Engines &amp; Outputs</h3>
+          <ul>
+            <li><strong>Native Windows Spatial Audio:</strong> <code>ISpatialAudioClient</code> (Dolby Access / Windows Sonic) up to 11 objects + LFE or 7.1.4 bed.</li>
+            <li><strong>WASAPI 7.1 &amp; Raw Mode:</strong> Discrete multichannel output and uncolored channel verification.</li>
+            <li><strong>Internal 360° Binaural:</strong> Fractional Woodworth ITD, Blauert biquads, Schroeder Reverb &amp; -180°/+180° head rotation.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Supported Sources &amp; Video Export</h3>
+          <ul>
+            <li><strong>PCM / Lossless up to 7.1.4:</strong> Discrete 12-channel WAV, FLAC, and multichannel containers.</li>
+            <li><strong>Dolby Atmos ADM BWF:</strong> Zero-cache RIFF/RF64 disk streaming with <code>Ltm/Rtm</code> support.</li>
+            <li><strong>E-AC-3 JOC &amp; Eclipsa IAMF:</strong> Cavern 2.1 3D, OpenJOC 7.1.4 &amp; Ambisonics 1OA–3OA.</li>
+            <li><strong>MP4 Export (480p–2160p):</strong> 16:9 / 9:16 via FFmpeg or WMF with clean OpenJOC audio &amp; interactive 3D room.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 data-lang="es">Instalación de Dependencias Externas (Usuario Final)</h2>
+      <h2 data-lang="en">External Dependencies Installation (End Users)</h2>
+      <p data-lang="es" style="margin-bottom:12px;">Si ya tienes configurados <strong>FFmpeg</strong> (<code>C:\ffmpeg\bin</code>), <strong>MSYS2 UCRT64</strong> (<code>C:\msys64\ucrt64\bin</code>), <strong>yt-dlp</strong> (<code>C:\ytdlp\</code>) y <strong>.NET 8</strong> (<code>C:\Program Files\dotnet\</code>) en tus variables de entorno <code>PATH</code> de Windows, <strong>no necesitas volver a copiarlos</strong> dentro de la carpeta del programa. Solo los dos decodificadores espaciales de GitHub se descargan y colocan localmente:</p>
+      <p data-lang="en" style="margin-bottom:12px;">If you already have <strong>FFmpeg</strong> (<code>C:\ffmpeg\bin</code>), <strong>MSYS2 UCRT64</strong> (<code>C:\msys64\ucrt64\bin</code>), <strong>yt-dlp</strong> (<code>C:\ytdlp\</code>), and <strong>.NET 8</strong> (<code>C:\Program Files\dotnet\</code>) configured in Windows System <code>PATH</code>, <strong>you do NOT need to duplicate them</strong> inside the app folder. Only the two optional GitHub spatial decoders need to be placed locally:</p>
+      <ul data-lang="es">
+        <li><strong>FFmpeg LGPL + Runtime MSYS2 UCRT64 (<code>PATH</code> o carpeta local):</strong> Si no lo tienes en <code>PATH</code> (ej. <code>C:\ffmpeg\bin</code> y <code>C:\msys64\ucrt64\bin</code>), descarga una compilación compartida <strong>LGPL</strong> (sin <code>--enable-gpl</code>, igual que <em>openjoc-mpv</em>) desde <a href="https://ffmpeg.org/download.html" target="_blank">ffmpeg.org</a> y coloca <code>av*.dll</code>, <code>swresample-*.dll</code> (y opcionalmente <code>ffmpeg.exe</code>) junto a <code>Monitor360.exe</code>.</li>
+        <li><strong>yt-dlp (<code>yt-dlp.exe</code> — <code>PATH</code> o carpeta local, Opcional):</strong> Se detecta automáticamente si está en <code>PATH</code> (ej. <code>C:\ytdlp\</code>); si no, descárgalo desde <a href="https://github.com/yt-dlp/yt-dlp/releases" target="_blank">yt-dlp releases</a> (Unlicense) y colócalo junto a <code>Monitor360.exe</code>.</li>
+        <li><strong>OpenJOC (<code>openjoc_capi.dll</code> — Descarga desde GitHub, Opcional):</strong> Obtener desde <a href="https://github.com/chyinan/OpenJOC/" target="_blank">github.com/chyinan/OpenJOC</a> (Apache-2.0, incluye perfiles HRTF <strong>SADIE II / Universidad de York</strong>) y colocar junto a <code>Monitor360.exe</code>.</li>
+        <li><strong>Cavern 2.1 (<code>Cavern.dll</code> y <code>Cavern.Format.dll</code> — Descarga desde GitHub, Opcional No Comercial):</strong> Obtener desde <a href="https://github.com/VoidXH/Cavern" target="_blank">github.com/VoidXH/Cavern</a> (Bence Sgánetz) con <a href="https://dotnet.microsoft.com/en-us/download/dotnet/8.0" target="_blank">.NET 8 Runtime x64</a> en <code>PATH</code> (<code>C:\Program Files\dotnet\</code>), y colocar ambas DLLs dentro de la subcarpeta <code>CavernCli\</code>.</li>
+      </ul>
+      <ul data-lang="en">
+        <li><strong>FFmpeg LGPL + MSYS2 UCRT64 Runtime (<code>PATH</code> or local folder):</strong> If not already in Windows <code>PATH</code> (e.g. <code>C:\ffmpeg\bin</code> and <code>C:\msys64\ucrt64\bin</code>), download a Windows x64 shared <strong>LGPL</strong> build (without <code>--enable-gpl</code>, matching <em>openjoc-mpv</em>) from <a href="https://ffmpeg.org/download.html" target="_blank">ffmpeg.org</a> and place <code>av*.dll</code>, <code>swresample-*.dll</code> (and optionally <code>ffmpeg.exe</code>) next to <code>Monitor360.exe</code>.</li>
+        <li><strong>yt-dlp (<code>yt-dlp.exe</code> — <code>PATH</code> or local folder, Optional):</strong> Automatically detected from Windows <code>PATH</code> (e.g. <code>C:\ytdlp\</code>); otherwise download from <a href="https://github.com/yt-dlp/yt-dlp/releases" target="_blank">yt-dlp releases</a> (Unlicense) and place next to <code>Monitor360.exe</code>.</li>
+        <li><strong>OpenJOC (<code>openjoc_capi.dll</code> — GitHub download, Optional):</strong> Obtain from <a href="https://github.com/chyinan/OpenJOC/" target="_blank">github.com/chyinan/OpenJOC</a> (Apache-2.0, includes <strong>SADIE II HRTF / University of York</strong>) and place next to <code>Monitor360.exe</code>.</li>
+        <li><strong>Cavern 2.1 (<code>Cavern.dll</code> &amp; <code>Cavern.Format.dll</code> — GitHub download, Optional Non-Commercial):</strong> Obtain from <a href="https://github.com/VoidXH/Cavern" target="_blank">github.com/VoidXH/Cavern</a> (Bence Sgánetz) with <a href="https://dotnet.microsoft.com/en-us/download/dotnet/8.0" target="_blank">.NET 8 Runtime x64</a> in <code>PATH</code> (<code>C:\Program Files\dotnet\</code>), and place both DLLs inside <code>CavernCli\</code>.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 data-lang="es">Estándares Públicos y Créditos</h2>
+      <h2 data-lang="en">Public Standards &amp; Credits</h2>
+      <ul data-lang="es">
+        <li><strong>Estándares técnicos implementados:</strong> <code>ITU-R BS.2076</code> (ADM), <code>ITU-R BS.2051</code> (Downmix), <code>EBU Tech 3364</code> (RF64/BW64), <code>ETSI TS 103 420</code> (OAMD E-AC-3 JOC) y <code>AOMedia IAMF</code> (Eclipsa Audio).</li>
+        <li><strong>Créditos acústicos y motores:</strong> <a href="https://github.com/chyinan/OpenJOC/" target="_blank">OpenJOC</a> (Apache-2.0), <a href="https://www.york.ac.uk/sadie-project/" target="_blank">SADIE II HRTF — University of York</a>, <a href="https://github.com/VoidXH/Cavern" target="_blank">VoidXH / Cavern</a> (No Comercial), <a href="https://ffmpeg.org/" target="_blank">FFmpeg</a> y <a href="https://github.com/yt-dlp/yt-dlp" target="_blank">yt-dlp</a>.</li>
+      </ul>
+      <ul data-lang="en">
+        <li><strong>Implemented public standards:</strong> <code>ITU-R BS.2076</code> (ADM), <code>ITU-R BS.2051</code> (Downmix), <code>EBU Tech 3364</code> (RF64/BW64), <code>ETSI TS 103 420</code> (E-AC-3 JOC OAMD), and <code>AOMedia IAMF</code> (Eclipsa Audio).</li>
+        <li><strong>Acoustic &amp; decoder credits:</strong> <a href="https://github.com/chyinan/OpenJOC/" target="_blank">OpenJOC</a> (Apache-2.0), <a href="https://www.york.ac.uk/sadie-project/" target="_blank">SADIE II HRTF — University of York</a>, <a href="https://github.com/VoidXH/Cavern" target="_blank">VoidXH / Cavern</a> (Non-Commercial), <a href="https://ffmpeg.org/" target="_blank">FFmpeg</a>, and <a href="https://github.com/yt-dlp/yt-dlp" target="_blank">yt-dlp</a>.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    Monitor 360 v1.0.0 · <a href="https://github.com/RibenDiaz232" target="_blank">github.com/RibenDiaz232</a> · Independent acoustic monitoring tool (not affiliated with or certified by Dolby Laboratories, Google LLC, or AOMedia).
+  </footer>
+
+  <script>
+    function setLang(l) {
+      document.body.classList.toggle('en', l === 'en');
+      document.getElementById('btnEs').classList.toggle('active', l === 'es');
+      document.getElementById('btnEn').classList.toggle('active', l === 'en');
+    }
+  </script>
+</body>
+</html>
